@@ -105,7 +105,7 @@ const vid=$('play').querySelector('video');
 // Films play from YouTube. A film without an id here plays from the videos folder.
 const yt={"mg-dhoni-real":"17BvgyxZ_fE","of-brand-film":"05jJXn7ZUPQ","of-one-weekend":"XMulW6_EJRw","of-new-year":"MHEXb4JCabs","tf-behavioural":"_r2WZZ6dz6Q","tf-discipline":"vhX62BbRDFU","tf-founders":"keuImUvmrc4"};
 const tube=(f,t)=>{const x=document.createElement('iframe');x.title=t;x.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin';x.src=`https://www.youtube-nocookie.com/embed/${yt[f]}?autoplay=1&rel=0&playsinline=1`;return x};
-const quiet=()=>{document.querySelectorAll('.sk video').forEach(x=>x.pause());document.querySelectorAll('.sk iframe').forEach(x=>x.replaceWith(x.back))};
+const quiet=()=>{$('play').querySelector('iframe')?.remove();vid.pause();document.querySelectorAll('.sk video').forEach(x=>x.pause());document.querySelectorAll('.sk iframe').forEach(x=>x.replaceWith(x.back))};
 // Long films are stored in pieces and joined in the browser
 const parts={'mg-dhoni-real':4,'of-brand-film':3,'mg-ticket-collector':3},ready={};let want='';
 const whole=async(f,say)=>{if(ready[f])return ready[f];let got=0;const n=parts[f],size=[];const bits=await Promise.all([...Array(n)].map(async(_,i)=>{const r=await fetch(`videos/${f}.part${i+1}.bin?3`);if(!r.ok)throw 0;size[i]=+r.headers.get('content-length')||9e6;const d=r.body.getReader(),out=[];for(;;){const{done,value}=await d.read();if(done)break;out.push(value);got+=value.length;say(Math.min(99,Math.round(got/(n*9e6)*100)))}return new Blob(out)}));return ready[f]=URL.createObjectURL(new Blob(bits,{type:'video/mp4'}))};
