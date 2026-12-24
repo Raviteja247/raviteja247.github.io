@@ -105,7 +105,7 @@ const vid=$('play').querySelector('video');
 const parts={'of-brand-film':3,'mg-ticket-collector':3,'of-family-testimonial':3,'of-telugu-testimonial':3},ready={};let want='';
 const whole=async(f,say)=>{if(ready[f])return ready[f];let got=0;const n=parts[f],size=[];const bits=await Promise.all([...Array(n)].map(async(_,i)=>{const r=await fetch(`videos/${f}.part${i+1}.bin`);if(!r.ok)throw 0;size[i]=+r.headers.get('content-length')||9e6;const d=r.body.getReader(),out=[];for(;;){const{done,value}=await d.read();if(done)break;out.push(value);got+=value.length;say(Math.min(99,Math.round(got/(n*9e6)*100)))}return new Blob(out)}));return ready[f]=URL.createObjectURL(new Blob(bits,{type:'video/mp4'}))};
 $('skills').addEventListener('click',e=>{const b=e.target.closest('.reel button');if(!b)return;document.querySelectorAll('.sk video').forEach(x=>x.pause());vid.poster=`images/${b.dataset.f}.jpg`;const f=want=b.dataset.f,t=b.dataset.t,cap=$('play').querySelector('span'),go=u=>{vid.src=u;cap.textContent=t;vid.play().catch(()=>{})};$('play').showModal();if(!parts[f])return go(`videos/${f}.mp4`);cap.textContent=`${t}. Loading`;whole(f,p=>{if(want===f)cap.textContent=`${t}. Loading ${p}%`}).then(u=>{if(want===f)go(u)}).catch(()=>{if(want===f)cap.textContent='This film did not load. Close it and try again.'})});
-$('play').addEventListener('close',()=>{want='';vid.pause();vid.removeAttribute('src');vid.load()});
+$('play').addEventListener('close',()=>{if($('play').open)return;want='';vid.pause();vid.removeAttribute('src');vid.load()});
 $('play').addEventListener('click',e=>{if(e.target===$('play'))$('play').close()});
 // Playhead
 const two=n=>String(n).padStart(2,'0');
