@@ -103,7 +103,7 @@ const rows=(n,a)=>document.querySelectorAll('.sk')[n].insertAdjacentHTML('before
 rows(0,clients);rows(1,film);rows(2,phone);
 const vid=$('play').querySelector('video');
 // Films play from YouTube. A film without an id here plays from the videos folder.
-const yt={"mg-dhoni-real":"17BvgyxZ_fE","of-brand-film":"05jJXn7ZUPQ","of-one-weekend":"XMulW6_EJRw","of-new-year":"MHEXb4JCabs","tf-behavioural":"_r2WZZ6dz6Q","tf-discipline":"vhX62BbRDFU","tf-founders":"keuImUvmrc4"};
+const yt={"mg-dhoni-real":"17BvgyxZ_fE","of-brand-film":"05jJXn7ZUPQ","of-one-weekend":"XMulW6_EJRw","of-new-year":"MHEXb4JCabs","tf-behavioural":"_r2WZZ6dz6Q","tf-discipline":"vhX62BbRDFU","tf-founders":"keuImUvmrc4","tf-lonavala":"b23othFLwcE","tf-short-ad":"NhWGI7_Mj7c","tf-supreme":"fXNcqAExhWo","tf-papa":"QVxwmkwH1CA","adaptable3d-brand-film":"-jFJe4n7Wu8","np-795":"MUy2fe64kfQ","np-signal":"ThbcIXR_Nq0","mg-ticket-collector":"okmzOhASs0Q"};
 const tube=(f,t)=>{const x=document.createElement('iframe');x.title=t;x.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin';x.src=`https://www.youtube-nocookie.com/embed/${yt[f]}?autoplay=1&rel=0&playsinline=1`;return x};
 const quiet=()=>{$('play').querySelector('iframe')?.remove();vid.pause();document.querySelectorAll('.sk video').forEach(x=>x.pause());document.querySelectorAll('.sk iframe').forEach(x=>x.replaceWith(x.back))};
 // Long films are stored in pieces and joined in the browser
